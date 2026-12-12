@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#FAFAFA] text-[#111827]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Optimizer | Held-Karp Bitmask DP Waypoint Solver & Knapsack DP</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAFAFA',
+            ink: '#111827',
+            muted: '#6B7280',
+            hairline: '#E5E7EB',
+            teal: {
+              700: '#0F766E',
+              800: '#115E59',
+              900: '#134E4A',
+            }
+          },
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #111827;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    #map {
+      height: 380px;
+      z-index: 10;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+    }
+    .editorial-border {
+      border: 1px solid #E5E7EB;
+    }
+    .editorial-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+    }
+    input[type=range] {
+      accent-color: #0F766E;
+    }
+    input[type=date] {
+      font-variant-numeric: tabular-nums;
+    }
+    .custom-pin {
+      background: none;
+      border: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-[#E5E7EB] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded border border-[#111827] bg-[#111827] text-white flex items-center justify-center font-bold text-xs tracking-tighter">
+          TO
+        </div>
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-[#111827] uppercase">
+            Travel Optimizer <span class="text-xs font-normal text-muted normal-case">&mdash; Held-Karp Bitmask DP & Knapsack Allocation</span>
+          </h1>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3">
+        <button id="open-scraper-modal" class="inline-flex items-center px-3 py-1 text-xs font-medium rounded border border-[#E5E7EB] bg-white hover:bg-slate-50 text-[#111827] transition">
+          <i class="fa-solid fa-database mr-1.5 text-teal-700"></i> SQLite Cache
+        </button>
+        <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-mono tabular border border-[#E5E7EB] rounded bg-[#FAFAFA] text-muted">
+          Held-Karp O(n²2ⁿ) · MCKP DP
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Top Grid: Configuration & Map -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left Config Controls (4 cols) -->
+      <div class="lg:col-span-4 editorial-card p-5 space-y-5">
+        
+        <div class="border-b border-[#E5E7EB] pb-3 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[#111827]">
+            Itinerary Parameters
+          </h2>
+          <span class="text-[11px] font-mono text-muted">INPUT</span>
+        </div>
+
+        <!-- Presets -->
+        <div>
+          <label class="block text-[11px] font-medium text-muted uppercase tracking-wider mb-2">Circuit Presets</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" class="preset-btn px-2.5 py-1.5 text-xs font-medium rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827] text-left transition" data-start="Hyderabad" data-waypoints='["Bengaluru", "Chennai"]'>
+              South Corridor
+            </button>
+            <button type="button" class="preset-btn px-2.5 py-1.5 text-xs font-medium rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827] text-left transition" data-start="Mumbai" data-waypoints='["Goa", "Kochi"]'>
+              Western Coast
+            </button>
+            <button type="button" class="preset-btn px-2.5 py-1.5 text-xs font-medium rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827] text-left transition" data-start="Bengaluru" data-waypoints='["Goa"]'>
+              Tech to Beach
+            </button>
+            <button type="button" class="preset-btn px-2.5 py-1.5 text-xs font-medium rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827] text-left transition" data-start="Mumbai" data-waypoints='["Hyderabad", "Bengaluru"]'>
+              Triangle Hub
+            </button>
+          </div>
+        </div>
+
+        <!-- Starting City Selector -->
+        <div>
+          <label for="start-city-select" class="block text-[11px] font-medium text-muted uppercase tracking-wider mb-1.5">
+            Starting City (Origin)
+          </label>
+          <select id="start-city-select" class="w-full text-xs font-semibold border border-[#E5E7EB] rounded px-3 py-2 bg-white text-[#111827] focus:border-[#111827] focus:ring-0">
+            {% for c in cities %}
+            <option value="{{ c }}" {% if c == 'Hyderabad' %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Cities to Visit (Destination Waypoints Multi-Select Toggle Pills) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-[11px] font-medium text-muted uppercase tracking-wider">
+              Destination Waypoints
+            </label>
+            <span id="selected-waypoints-count" class="text-[11px] font-mono text-muted">2 selected</span>
+          </div>
+          <p class="text-[11px] text-muted mb-2.5">
+            Select cities to visit in any order. The Held-Karp solver automatically determines the optimal visiting permutation.
+          </p>
+          <div id="waypoints-toggle-container" class="flex flex-wrap gap-1.5">
+            <!-- Multi-select toggle pills injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Departure Date & Return Date Inputs -->
+        <div class="border-t border-[#E5E7EB] pt-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-medium text-muted uppercase tracking-wider">
+              Trip Dates & Duration
+            </label>
+            <span id="date-duration-pill" class="text-[11px] font-mono tabular text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200 font-semibold">
+              3 Nights (4 Days)
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="departure-date" class="block text-[10px] font-mono text-muted uppercase mb-1">Departure</label>
+              <input type="date" id="departure-date" class="w-full text-xs font-mono border border-[#E5E7EB] rounded px-2.5 py-1.5 bg-white text-[#111827] focus:border-[#111827] focus:ring-0">
+            </div>
+            <div>
+              <label for="return-date" class="block text-[10px] font-mono text-muted uppercase mb-1">Return</label>
+              <input type="date" id="return-date" class="w-full text-xs font-mono border border-[#E5E7EB] rounded px-2.5 py-1.5 bg-white text-[#111827] focus:border-[#111827] focus:ring-0">
+            </div>
+          </div>
+          <p id="nights-distribution-note" class="text-[10px] font-mono text-muted">
+            3 total nights &bull; allocated as 2 nights/city
+          </p>
+        </div>
+
+        <!-- Interactive Budget Slider with Live Debounce -->
+        <div class="border-t border-[#E5E7EB] pt-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-[11px] font-medium text-muted uppercase tracking-wider">Max Budget</label>
+            <span id="budget-display" class="font-mono tabular text-sm font-bold text-[#111827]">₹25,000</span>
+          </div>
+          <input type="range" id="budget-slider" min="5000" max="80000" step="500" value="25000" class="w-full cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg">
+          <div class="flex justify-between text-[10px] font-mono text-muted mt-1">
+            <span>₹5k</span>
+            <span>₹40k</span>
+            <span>₹80k</span>
+          </div>
+          
+          <div class="flex gap-1.5 mt-2">
+            <button type="button" class="budget-chip px-2 py-0.5 text-xs font-mono rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827]" data-amount="12000">₹12k</button>
+            <button type="button" class="budget-chip px-2 py-0.5 text-xs font-mono rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827]" data-amount="25000">₹25k</button>
+            <button type="button" class="budget-chip px-2 py-0.5 text-xs font-mono rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827]" data-amount="45000">₹45k</button>
+            <button type="button" class="budget-chip px-2 py-0.5 text-xs font-mono rounded border border-[#E5E7EB] hover:bg-slate-50 text-[#111827]" data-amount="70000">₹70k</button>
+          </div>
+        </div>
+
+        <!-- Metric Goal -->
+        <div>
+          <label class="block text-[11px] font-medium text-muted uppercase tracking-wider mb-2">Routing Metric</label>
+          <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#FAFAFA] border border-[#E5E7EB] rounded">
+            <label class="cursor-pointer text-center py-1.5 px-2 rounded text-xs font-medium transition has-[:checked]:bg-white has-[:checked]:text-[#111827] has-[:checked]:border has-[:checked]:border-[#E5E7EB] text-muted">
+              <input type="radio" name="optimize_for" value="cost" checked class="sr-only">
+              Lowest Fare (₹)
+            </label>
+            <label class="cursor-pointer text-center py-1.5 px-2 rounded text-xs font-medium transition has-[:checked]:bg-white has-[:checked]:text-[#111827] has-[:checked]:border has-[:checked]:border-[#E5E7EB] text-muted">
+              <input type="radio" name="optimize_for" value="time" class="sr-only">
+              Fastest Transit
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="optimize-btn" class="w-full py-2.5 px-4 rounded text-xs font-bold uppercase tracking-wider text-white bg-[#111827] hover:bg-slate-800 transition flex items-center justify-center">
+          <i class="fa-solid fa-arrows-rotate mr-2 text-[10px]"></i> Compute Optimal Itinerary
+        </button>
+
+      </div>
+
+      <!-- Right: Sequence Banner, Interactive Map & Live KPIs (8 cols) -->
+      <div class="lg:col-span-8 space-y-4">
+        
+        <!-- Prominent Optimal Visiting Sequence Banner -->
+        <div id="optimal-sequence-card" class="editorial-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-700"></span>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#111827]">
+                Optimal Visiting Sequence <span class="font-normal font-mono text-muted">(Held-Karp Bitmask DP)</span>
+              </h3>
+            </div>
+            <div id="sequence-badge-container">
+              <!-- Comparison badge -->
+            </div>
+          </div>
+
+          <!-- Step-by-step numbered sequence pills -->
+          <div id="sequence-pills-container" class="flex flex-wrap items-center gap-2 pt-0.5">
+            <!-- Injected sequence pills: 1. Origin -> 2. Next ... -->
+          </div>
+        </div>
+
+        <!-- Summary Bar: KPI Metrics Grid with Calculated Trip Duration -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Distance</p>
+            <p id="kpi-distance" class="text-sm font-mono tabular font-bold text-[#111827] mt-0.5">-- km</p>
+          </div>
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Transit Time</p>
+            <p id="kpi-time" class="text-sm font-mono tabular font-bold text-[#111827] mt-0.5">-- hrs</p>
+          </div>
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Duration</p>
+            <p id="kpi-duration" class="text-sm font-mono tabular font-bold text-teal-700 mt-0.5">3 Nights</p>
+          </div>
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Transit Fare</p>
+            <p id="kpi-transit-cost" class="text-sm font-mono tabular font-bold text-[#111827] mt-0.5">₹--</p>
+          </div>
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Total Spent</p>
+            <p id="kpi-total-cost" class="text-sm font-mono tabular font-bold text-[#111827] mt-0.5">₹--</p>
+          </div>
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Remaining</p>
+            <p id="kpi-remaining" class="text-sm font-mono tabular font-bold text-[#111827] mt-0.5">₹--</p>
+          </div>
+          <div class="editorial-card p-3">
+            <p class="text-[10px] font-medium text-muted uppercase tracking-wider">Utility Score</p>
+            <p id="kpi-utility" class="text-sm font-mono tabular font-bold text-amber-600 mt-0.5">-- ★</p>
+          </div>
+        </div>
+
+        <!-- Interactive Map -->
+        <div class="editorial-card p-3">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold text-[#111827]">Inter-City Path Geometry</span>
+            <span id="map-mode-indicator" class="text-[10px] font-mono text-muted">
+              Leaflet · Haversine / Directions
+            </span>
+          </div>
+          <div id="map"></div>
+        </div>
+
+        <!-- Pareto Frontier Selector Pills -->
+        <div class="editorial-card p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-[#111827] uppercase tracking-wider">
+              Pareto-Optimal Trade-Off Plans
+            </span>
+            <span class="text-[11px] font-mono text-muted">1-Pass MCKP DP</span>
+          </div>
+          <div id="pareto-pills-container" class="flex flex-wrap gap-2">
+            <!-- Dynamic Pareto pills injected here -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Error Alert Box -->
+    <div id="error-alert" class="hidden editorial-card border-rose-300 bg-rose-50/50 p-4">
+      <div class="flex items-start space-x-3">
+        <i class="fa-solid fa-triangle-exclamation text-rose-600 text-sm mt-0.5"></i>
+        <div>
+          <h4 class="text-xs font-bold text-rose-900 uppercase tracking-wider">Optimization Error</h4>
+          <p id="error-message" class="text-xs text-rose-800 mt-0.5"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section: Itemized Plan & Route Segments -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left: Itemized DP Budget Selections (7 cols) -->
+      <div class="lg:col-span-7 editorial-card p-5 space-y-4">
+        <div class="border-b border-[#E5E7EB] pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#111827]">
+              Itemized Budget Allocation
+            </h3>
+            <p class="text-[11px] text-muted mt-0.5">Multiple-Choice Knapsack DP selection maximizing utility</p>
+          </div>
+          <span id="active-plan-badge" class="text-[11px] font-mono px-2 py-0.5 rounded border border-teal-200 bg-teal-50 text-teal-800">
+            Balanced Value
+          </span>
+        </div>
+
+        <div id="budget-cards-container" class="space-y-2">
+          <!-- Itemized cards -->
+        </div>
+      </div>
+
+      <!-- Right: Route Segments (5 cols) -->
+      <div class="lg:col-span-5 editorial-card p-5 space-y-4">
+        <div class="border-b border-[#E5E7EB] pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#111827]">
+              Transit Legs Breakdown
+            </h3>
+            <p class="text-[11px] text-muted mt-0.5">Chained shortest path segments in optimal sequence</p>
+          </div>
+          <span class="text-[11px] font-mono text-muted">DIJKSTRA</span>
+        </div>
+
+        <div id="segments-container" class="space-y-2">
+          <!-- Transit segments -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Editorial Matplotlib Chart Visualizer (3-Panel) -->
+    <div class="editorial-card p-5 space-y-3">
+      <div class="border-b border-[#E5E7EB] pb-3 flex items-center justify-between">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#111827]">
+            Matplotlib Analytics & Pareto Curve
+          </h3>
+          <p class="text-[11px] text-muted mt-0.5">Agg backend rendering budget breakdown, route profile, and trade-off frontier</p>
+        </div>
+        <span class="text-[11px] font-mono text-muted">160 DPI · Base64 PNG</span>
+      </div>
+
+      <div class="flex items-center justify-center p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded overflow-hidden min-h-[260px]">
+        <img id="chart-img" class="w-full max-w-6xl hidden rounded" alt="Travel Optimizer Analytics" />
+        <div id="chart-placeholder" class="text-center py-10 text-muted text-xs font-mono">
+          <i class="fa-solid fa-chart-line text-2xl mb-2 text-slate-300"></i>
+          <p>Chart renders automatically upon itinerary calculation</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scraper & SQLite Cache Modal -->
+  <div id="scraper-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs hidden p-4">
+    <div class="bg-white border border-[#E5E7EB] rounded-md w-full max-w-4xl max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="p-3.5 border-b border-[#E5E7EB] flex items-center justify-between bg-[#FAFAFA]">
+        <div class="flex items-center space-x-2">
+          <div class="w-2 h-2 rounded-full bg-teal-700"></div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-[#111827]">
+            SQLite Cache & Live Scraper Inspector
+          </h3>
+        </div>
+        <button id="close-scraper-modal" class="text-muted hover:text-[#111827] text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 border-b border-[#E5E7EB] flex flex-wrap items-center gap-3 bg-white text-xs">
+        <label class="font-medium text-muted uppercase tracking-wider text-[11px]">Target City:</label>
+        <select id="scraper-city-select" class="border border-[#E5E7EB] rounded px-2.5 py-1 text-xs focus:ring-0">
+          {% for c in cities %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+        <button id="run-scraper-btn" class="px-3 py-1 bg-[#111827] hover:bg-slate-800 text-white font-medium rounded transition">
+          Query Listings
+        </button>
+        <span id="scraper-source-badge" class="font-mono tabular text-[11px] px-2 py-0.5 rounded border border-[#E5E7EB] bg-[#FAFAFA] text-muted">
+          Status: Ready
+        </span>
+      </div>
+
+      <div class="flex-1 overflow-auto p-4">
+        <table class="min-w-full divide-y divide-[#E5E7EB] text-xs">
+          <thead class="bg-[#FAFAFA] sticky top-0">
+            <tr>
+              <th class="px-3 py-2 text-left font-medium text-muted uppercase tracking-wider text-[10px]">Provider / Name</th>
+              <th class="px-3 py-2 text-left font-medium text-muted uppercase tracking-wider text-[10px]">Category</th>
+              <th class="px-3 py-2 text-left font-medium text-muted uppercase tracking-wider text-[10px]">Tier</th>
+              <th class="px-3 py-2 text-left font-medium text-muted uppercase tracking-wider text-[10px]">Price (₹)</th>
+              <th class="px-3 py-2 text-left font-medium text-muted uppercase tracking-wider text-[10px]">Utility</th>
+            </tr>
+          </thead>
+          <tbody id="scraper-table-body" class="divide-y divide-[#E5E7EB] text-[#111827]">
+            <!-- Injected rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-[#E5E7EB] py-3 text-center text-[11px] font-mono text-muted">
+    <div class="max-w-7xl mx-auto px-4">
+      Travel Optimizer Engine &bull; Held-Karp Bitmask DP O(n²2ⁿ) &bull; Multiple-Choice Knapsack DP
+    </div>
+  </footer>
+
+  <!-- Frontend Logic -->
+  <script>
+    const AVAILABLE_CITIES = {{ cities | tojson }};
+    let startCity = "Hyderabad";
+    let selectedWaypoints = ["Bengaluru", "Chennai"];
+
+    let mapInstance = null;
+    let markersLayer = null;
+    let polylineLayer = null;
+    let debounceTimer = null;
+
+    // Helper: Calculate default departure date (next Friday) and return date (next Monday)
+    function getDefaultDates() {
+      const now = new Date();
+      const dayOfWeek = now.getDay(); // 0: Sunday, 1: Monday, ..., 5: Friday, 6: Saturday
+      let daysUntilFriday = (5 - dayOfWeek + 7) % 7;
+      if (daysUntilFriday === 0) {
+        daysUntilFriday = 7; // Next Friday if today is already Friday
+      }
+      const nextFriday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilFriday);
+      const nextMonday = new Date(nextFriday.getFullYear(), nextFriday.getMonth(), nextFriday.getDate() + 3);
+
+      const formatDate = (d) => {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      };
+
+      return {
+        departure: formatDate(nextFriday),
+        returnDate: formatDate(nextMonday)
+      };
+    }
+
+    // Helper: Compute trip duration, total nights, and per-city night distribution
+    function getTripDurationInfo() {
+      const depInput = document.getElementById('departure-date');
+      const retInput = document.getElementById('return-date');
+
+      if (!depInput || !retInput || !depInput.value || !retInput.value) {
+        return { nights: 3, nightsPerCity: 2, label: '3 Nights (4 Days)' };
+      }
+
+      const dep = new Date(depInput.value + 'T00:00:00');
+      const ret = new Date(retInput.value + 'T00:00:00');
+
+      let diffTime = ret.getTime() - dep.getTime();
+      let nights = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+      if (nights < 1) {
+        // Automatically enforce return date at least 1 night after departure
+        const nextDay = new Date(dep.getTime() + (1000 * 60 * 60 * 24));
+        const yyyy = nextDay.getFullYear();
+        const mm = String(nextDay.getMonth() + 1).padStart(2, '0');
+        const dd = String(nextDay.getDate()).padStart(2, '0');
+        retInput.value = `${yyyy}-${mm}-${dd}`;
+        nights = 1;
+      }
+
+      const waypointsCount = Math.max(1, selectedWaypoints.length);
+      // Distribute nights evenly across waypoints as an integer for the MCKP solver
+      const nightsPerCity = Math.max(1, Math.round(nights / waypointsCount));
+      const days = nights + 1;
+      const label = `${nights} Night${nights === 1 ? '' : 's'} (${days} Day${days === 1 ? '' : 's'})`;
+
+      return { nights, nightsPerCity, label };
+    }
+
+    // Update Date & Duration UI indicators
+    function updateDurationDisplay() {
+      const info = getTripDurationInfo();
+      const datePill = document.getElementById('date-duration-pill');
+      const note = document.getElementById('nights-distribution-note');
+      const kpiDuration = document.getElementById('kpi-duration');
+
+      if (datePill) datePill.innerText = info.label;
+      if (note) {
+        const waypointsCount = Math.max(1, selectedWaypoints.length);
+        const avg = (info.nights / waypointsCount).toFixed(1);
+        note.innerText = `${info.nights} total night${info.nights === 1 ? '' : 's'} \u2022 allocated as ${info.nightsPerCity} night${info.nightsPerCity === 1 ? '' : 's'}/city (${avg} avg across ${waypointsCount} stop${waypointsCount === 1 ? '' : 's'})`;
+      }
+      if (kpiDuration) {
+        kpiDuration.innerText = `${info.nights} Night${info.nights === 1 ? '' : 's'}`;
+        kpiDuration.title = `${info.label} \u2022 ~${info.nightsPerCity} nights/stop`;
+      }
+    }
+
+    // Initialize Dates on Page Load
+    function initDates() {
+      const defaultDates = getDefaultDates();
+      const depInput = document.getElementById('departure-date');
+      const retInput = document.getElementById('return-date');
+
+      if (depInput && retInput) {
+        depInput.value = defaultDates.departure;
+        retInput.value = defaultDates.returnDate;
+        retInput.min = defaultDates.departure;
+
+        depInput.addEventListener('change', () => {
+          retInput.min = depInput.value;
+          updateDurationDisplay();
+          debouncedOptimize();
+        });
+
+        retInput.addEventListener('change', () => {
+          updateDurationDisplay();
+          debouncedOptimize();
+        });
+      }
+
+      updateDurationDisplay();
+    }
+
+    // Initialize Map with Leaflet
+    function initMap() {
+      mapInstance = L.map('map').setView([15.0, 77.0], 5);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(mapInstance);
+
+      markersLayer = L.layerGroup().addTo(mapInstance);
+      polylineLayer = L.layerGroup().addTo(mapInstance);
+    }
+
+    // Render Waypoints Toggle Pills
+    function renderWaypointsToggle() {
+      const container = document.getElementById('waypoints-toggle-container');
+      container.innerHTML = '';
+
+      // Count label
+      document.getElementById('selected-waypoints-count').innerText = 
+        `${selectedWaypoints.length} stop${selectedWaypoints.length === 1 ? '' : 's'} selected`;
+
+      AVAILABLE_CITIES.forEach(city => {
+        // Skip current starting city
+        if (city === startCity) return;
+
+        const isSelected = selectedWaypoints.includes(city);
+        const pill = document.createElement('button');
+        pill.type = 'button';
+
+        if (isSelected) {
+          pill.className = 'px-3 py-1.5 rounded text-xs font-mono font-bold border border-teal-700 bg-teal-50 text-teal-900 transition flex items-center space-x-1.5 shadow-xs';
+          pill.innerHTML = `<i class="fa-solid fa-check text-[10px] text-teal-700"></i><span>${city}</span>`;
+        } else {
+          pill.className = 'px-3 py-1.5 rounded text-xs font-mono border border-[#E5E7EB] bg-white text-[#111827] hover:bg-slate-50 transition flex items-center space-x-1.5';
+          pill.innerHTML = `<i class="fa-solid fa-plus text-[10px] text-muted"></i><span>${city}</span>`;
+        }
+
+        pill.addEventListener('click', () => {
+          if (isSelected) {
+            if (selectedWaypoints.length <= 1) {
+              alert('Please keep at least 1 destination waypoint.');
+              return;
+            }
+            selectedWaypoints = selectedWaypoints.filter(c => c !== city);
+          } else {
+            selectedWaypoints.push(city);
+          }
+          renderWaypointsToggle();
+          updateDurationDisplay();
+          debouncedOptimize();
+        });
+
+        container.appendChild(pill);
+      });
+
+      updateDurationDisplay();
+    }
+
+    // Starting City Dropdown Change
+    const startSelect = document.getElementById('start-city-select');
+    startSelect.addEventListener('change', (e) => {
+      startCity = e.target.value;
+      // Remove newly selected starting city from waypoints if present
+      selectedWaypoints = selectedWaypoints.filter(c => c !== startCity);
+      // Ensure at least one destination waypoint exists
+      if (selectedWaypoints.length === 0) {
+        const fallbackWaypoint = AVAILABLE_CITIES.find(c => c !== startCity);
+        if (fallbackWaypoint) selectedWaypoints.push(fallbackWaypoint);
+      }
+      renderWaypointsToggle();
+      debouncedOptimize();
+    });
+
+    // Preset Circuit Buttons
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        startCity = btn.dataset.start;
+        selectedWaypoints = JSON.parse(btn.dataset.waypoints);
+        startSelect.value = startCity;
+        renderWaypointsToggle();
+        debouncedOptimize();
+      });
+    });
+
+    // Budget Preset Chips
+    document.querySelectorAll('.budget-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.amount;
+        document.getElementById('budget-slider').value = val;
+        document.getElementById('budget-display').innerText = `₹${parseInt(val, 10).toLocaleString()}`;
+        debouncedOptimize();
+      });
+    });
+
+    // Budget Slider Event with Debounce
+    const budgetSlider = document.getElementById('budget-slider');
+    const budgetDisplay = document.getElementById('budget-display');
+    budgetSlider.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      budgetDisplay.innerText = `₹${val.toLocaleString()}`;
+      debouncedOptimize();
+    });
+
+    // Routing Metric Toggle
+    document.querySelectorAll('input[name="optimize_for"]').forEach(el => {
+      el.addEventListener('change', debouncedOptimize);
+    });
+
+    // Debounce Helper
+    function debouncedOptimize() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        triggerOptimization();
+      }, 250);
+    }
+
+    // Trigger Optimization API
+    async function triggerOptimization() {
+      const errorBox = document.getElementById('error-alert');
+      const errorMsg = document.getElementById('error-message');
+      errorBox.classList.add('hidden');
+
+      const btn = document.getElementById('optimize-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Solving Permutations...';
+
+      const maxBudget = parseInt(budgetSlider.value, 10);
+      const optimizeFor = document.querySelector('input[name="optimize_for"]:checked').value;
+      const durationInfo = getTripDurationInfo();
+
+      try {
+        const response = await fetch('/api/optimize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            start_city: startCity,
+            waypoints: selectedWaypoints,
+            max_budget: maxBudget,
+            optimize_for: optimizeFor,
+            nights_per_city: durationInfo.nightsPerCity,
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Optimization failed');
+        }
+
+        renderResults(data);
+      } catch (err) {
+        errorMsg.innerText = err.message;
+        errorBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-arrows-rotate mr-2 text-[10px]"></i> Compute Optimal Itinerary';
+      }
+    }
+
+    // Render Response Data onto Dashboard
+    function renderResults(data) {
+      const optimalOrder = data.optimal_order || data.route.path;
+      const savings = data.reordering_savings || {};
+      const durationInfo = getTripDurationInfo();
+
+      // 1. Prominent Optimal Visiting Sequence Banner
+      const sequencePills = document.getElementById('sequence-pills-container');
+      sequencePills.innerHTML = '';
+
+      optimalOrder.forEach((city, idx) => {
+        const isStart = (idx === 0);
+        const pill = document.createElement('div');
+        pill.className = `inline-flex items-center px-3 py-1.5 rounded border text-xs font-mono font-bold ${
+          isStart 
+            ? 'border-[#111827] bg-[#111827] text-white shadow-xs' 
+            : 'border-[#E5E7EB] bg-white text-[#111827] shadow-xs'
+        }`;
+
+        pill.innerHTML = `
+          <span class="w-4 h-4 rounded-full ${isStart ? 'bg-white text-[#111827]' : 'bg-[#111827] text-white'} text-[9px] font-mono flex items-center justify-center mr-1.5 font-bold">
+            ${idx + 1}
+          </span>
+          <span>${city}</span>
+          ${isStart ? '<span class="ml-1.5 text-[9px] uppercase tracking-wider text-slate-300 font-normal">(Start)</span>' : ''}
+        `;
+        sequencePills.appendChild(pill);
+
+        if (idx < optimalOrder.length - 1) {
+          const arrow = document.createElement('span');
+          arrow.className = 'text-muted text-xs font-mono px-0.5';
+          arrow.innerHTML = '<i class="fa-solid fa-arrow-right text-[10px] text-muted"></i>';
+          sequencePills.appendChild(arrow);
+        }
+      });
+
+      // Comparison Badge
+      const badgeContainer = document.getElementById('sequence-badge-container');
+      if (savings.was_reordered && (savings.saved_cost > 0 || savings.saved_time_hrs > 0)) {
+        badgeContainer.innerHTML = `
+          <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded border border-teal-300 bg-teal-50 text-teal-800 flex items-center">
+            <i class="fa-solid fa-circle-check text-teal-700 mr-1.5 text-[11px]"></i>
+            Optimal Order Found: Saved ₹${Math.round(savings.saved_cost).toLocaleString()} & ${savings.saved_time_hrs} hrs vs. selection order
+          </span>
+        `;
+      } else {
+        badgeContainer.innerHTML = `
+          <span class="px-2.5 py-1 text-xs font-mono font-medium rounded border border-[#E5E7EB] bg-[#FAFAFA] text-muted flex items-center">
+            <i class="fa-solid fa-circle-check text-teal-700 mr-1.5 text-[11px]"></i>
+            Selection order is already globally optimal
+          </span>
+        `;
+      }
+
+      // 2. Summary Bar: KPI Metrics
+      document.getElementById('kpi-distance').innerText = `${Math.round(data.route.total_distance_km)} km`;
+      document.getElementById('kpi-time').innerText = `${data.route.total_time_hrs} h`;
+      document.getElementById('kpi-duration').innerText = `${durationInfo.nights} Night${durationInfo.nights === 1 ? '' : 's'}`;
+      document.getElementById('kpi-duration').title = `${durationInfo.label} \u2022 ${data.budget_plan.nights_per_city || durationInfo.nightsPerCity} nights/city`;
+      document.getElementById('kpi-transit-cost').innerText = `₹${data.route.base_transit_cost.toLocaleString()}`;
+      document.getElementById('kpi-total-cost').innerText = `₹${data.budget_plan.total_trip_cost.toLocaleString()}`;
+      document.getElementById('kpi-remaining').innerText = `₹${data.budget_plan.remaining_budget.toLocaleString()}`;
+      document.getElementById('kpi-utility').innerText = `${data.budget_plan.total_utility.toFixed(1)} ★`;
+
+      // 3. Map Update (Markers & Polyline with exact optimal numbering)
+      markersLayer.clearLayers();
+      polylineLayer.clearLayers();
+
+      const latlngs = [];
+      data.route_coordinates.city_markers.forEach((m, idx) => {
+        const coord = [m.lat, m.lng];
+        latlngs.push(coord);
+
+        const isStart = (idx === 0);
+        const icon = L.divIcon({
+          className: 'custom-pin',
+          html: `<div class="w-6 h-6 rounded border-2 ${isStart ? 'border-teal-400 bg-teal-800' : 'border-white bg-[#111827]'} text-white font-mono text-[10px] font-bold flex items-center justify-center shadow-md">${idx + 1}</div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+
+        L.marker(coord, { icon: icon })
+          .bindPopup(`<div class="text-xs font-mono"><b>Stop ${idx + 1}: ${m.city}</b> ${isStart ? '(Origin)' : ''}</div>`)
+          .addTo(markersLayer);
+      });
+
+      if (latlngs.length >= 2) {
+        const polyline = L.polyline(latlngs, {
+          color: '#0F766E',
+          weight: 3.5,
+          opacity: 0.9,
+          dashArray: '6, 6'
+        }).addTo(polylineLayer);
+
+        mapInstance.fitBounds(polyline.getBounds(), { padding: [35, 35] });
+      }
+
+      // 4. Pareto Frontier Pills
+      const paretoContainer = document.getElementById('pareto-pills-container');
+      paretoContainer.innerHTML = '';
+
+      const paretoPlans = data.budget_plan.pareto_plans || [];
+      paretoPlans.forEach((plan) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        const isCurrent = (plan.total_trip_cost === data.budget_plan.total_trip_cost);
+        pill.className = `px-3 py-1.5 rounded text-xs font-mono border transition flex items-center space-x-2 ${
+          isCurrent 
+            ? 'border-teal-700 bg-teal-50 text-teal-900 font-bold' 
+            : 'border-[#E5E7EB] bg-white hover:bg-slate-50 text-[#111827]'
+        }`;
+        pill.innerHTML = `
+          <span>${plan.label}</span>
+          <span class="text-muted text-[10px]">₹${plan.total_trip_cost.toLocaleString()} · ${plan.total_utility.toFixed(1)}★</span>
+        `;
+        pill.addEventListener('click', () => {
+          applyParetoPlan(plan);
+        });
+        paretoContainer.appendChild(pill);
+      });
+
+      // 5. Itemized DP Budget Cards
+      renderBudgetItemCards(data.budget_plan.selected_options);
+
+      // 6. Segments Breakdown
+      const segContainer = document.getElementById('segments-container');
+      segContainer.innerHTML = '';
+      data.route.segments.forEach((seg, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-2.5 rounded border border-[#E5E7EB] bg-[#FAFAFA] flex items-center justify-between text-xs';
+        item.innerHTML = `
+          <div>
+            <span class="font-bold text-[#111827]">Leg ${idx + 1}: ${seg.origin} → ${seg.destination}</span>
+            <p class="text-muted text-[11px] font-mono">${seg.distance_km} km &bull; ~${seg.duration_hrs} hrs</p>
+          </div>
+          <span class="font-mono tabular font-bold text-[#111827]">
+            ₹${seg.cost.toLocaleString()}
+          </span>
+        `;
+        segContainer.appendChild(item);
+      });
+
+      // 7. Matplotlib Chart
+      if (data.chart_image) {
+        const chartImg = document.getElementById('chart-img');
+        chartImg.src = data.chart_image;
+        chartImg.classList.remove('hidden');
+        document.getElementById('chart-placeholder').classList.add('hidden');
+      }
+    }
+
+    function applyParetoPlan(plan) {
+      document.getElementById('kpi-total-cost').innerText = `₹${plan.total_trip_cost.toLocaleString()}`;
+      document.getElementById('kpi-remaining').innerText = `₹${plan.remaining_budget.toLocaleString()}`;
+      document.getElementById('kpi-utility').innerText = `${plan.total_utility.toFixed(1)} ★`;
+      document.getElementById('active-plan-badge').innerText = plan.label;
+
+      renderBudgetItemCards(plan.selected_options);
+
+      const pills = document.querySelectorAll('#pareto-pills-container button');
+      pills.forEach(p => {
+        if (p.innerText.includes(plan.label)) {
+          p.className = 'px-3 py-1.5 rounded text-xs font-mono border border-teal-700 bg-teal-50 text-teal-900 font-bold transition flex items-center space-x-2';
+        } else {
+          p.className = 'px-3 py-1.5 rounded text-xs font-mono border border-[#E5E7EB] bg-white hover:bg-slate-50 text-[#111827] transition flex items-center space-x-2';
+        }
+      });
+    }
+
+    function renderBudgetItemCards(selectedOptions) {
+      const cardsContainer = document.getElementById('budget-cards-container');
+      cardsContainer.innerHTML = '';
+
+      for (const [category, item] of Object.entries(selectedOptions)) {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded border border-[#E5E7EB] bg-white flex items-center justify-between';
+
+        const tierBadge = (item.tier === 'premium') 
+          ? 'bg-amber-50 text-amber-800 border-amber-200' 
+          : (item.tier === 'budget') 
+            ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
+            : 'bg-slate-50 text-slate-700 border-slate-200';
+
+        const scaledInfo = item.scaled_cost && item.scaled_cost !== item.cost
+          ? `<span class="text-[10px] text-muted font-mono">(₹${item.cost} × ${item.nights} nights)</span>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded border border-[#E5E7EB] bg-[#FAFAFA] flex items-center justify-center text-muted font-mono text-xs uppercase">
+              ${category.substring(0, 3)}
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <h4 class="text-xs font-bold text-[#111827]">${item.name}</h4>
+                <span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border ${tierBadge}">${item.tier || 'Standard'}</span>
+              </div>
+              <p class="text-[11px] text-muted capitalize">${category} &bull; Rating: <span class="font-mono font-bold text-[#111827]">${item.rating} ★</span> ${scaledInfo}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-mono tabular font-bold text-[#111827]">₹${(item.scaled_cost || item.cost).toLocaleString()}</span>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+      }
+    }
+
+    // Scraper Modal Handlers
+    document.getElementById('open-scraper-modal').addEventListener('click', () => {
+      document.getElementById('scraper-modal').classList.remove('hidden');
+      loadScraperData();
+    });
+
+    document.getElementById('close-scraper-modal').addEventListener('click', () => {
+      document.getElementById('scraper-modal').classList.add('hidden');
+    });
+
+    document.getElementById('run-scraper-btn').addEventListener('click', loadScraperData);
+
+    async function loadScraperData() {
+      const city = document.getElementById('scraper-city-select').value;
+      const tbody = document.getElementById('scraper-table-body');
+      const badge = document.getElementById('scraper-source-badge');
+      tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-muted font-mono">Querying cache / Wikivoyage...</td></tr>';
+
+      try {
+        const res = await fetch(`/api/scrape-preview?city=${encodeURIComponent(city)}`);
+        const json = await res.json();
+        
+        let statusText = `Cache: ${json.cache_status || 'fallback'}`;
+        if (json.source_url) {
+          statusText += ` (${json.source_url})`;
+        }
+        badge.innerText = statusText;
+
+        tbody.innerHTML = '';
+        json.records.forEach(r => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="px-3 py-2 font-medium text-[#111827]">${r.name}</td>
+            <td class="px-3 py-2 capitalize text-muted">${r.category}</td>
+            <td class="px-3 py-2"><span class="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase border border-[#E5E7EB] bg-[#FAFAFA]">${r.tier || 'standard'}</span></td>
+            <td class="px-3 py-2 font-mono tabular font-semibold text-[#111827]">₹${r.price.toLocaleString()}</td>
+            <td class="px-3 py-2 font-mono tabular text-amber-600 font-semibold">${r.rating} ★</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-rose-600 font-mono">Preview query failed: ${e.message}</td></tr>`;
+      }
+    }
+
+    // Attach Optimize Button Event
+    document.getElementById('optimize-btn').addEventListener('click', triggerOptimization);
+
+    // Initial Setup
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      initDates();
+      renderWaypointsToggle();
+      triggerOptimization();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1817 @@
+{
+  "summary": {
+    "num_scenarios": 50,
+    "routing": {
+      "avg_cost_saving_pct": 19.57,
+      "reordered_scenarios_pct": 82.0,
+      "avg_held_karp_runtime_ms": 0.16
+    },
+    "budget": {
+      "avg_utility_gain_pct": 0.14,
+      "dp_superior_or_optimal_pct": 100.0,
+      "dp_strict_wins": 5,
+      "dp_ties_with_greedy": 45,
+      "avg_mckp_runtime_ms": 14.31
+    }
+  },
+  "routing_scenarios": [
+    {
+      "scenario": 1,
+      "input_order": [
+        "Bengaluru",
+        "Mumbai",
+        "Goa",
+        "Kochi",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Kochi",
+        "Goa",
+        "Mumbai",
+        "Hyderabad"
+      ],
+      "input_cost": 6500.0,
+      "optimal_cost": 4950.0,
+      "cost_saved": 1550.0,
+      "pct_cost_saved": 23.85,
+      "input_time_hrs": 57.5,
+      "optimal_time_hrs": 44.5,
+      "runtime_input_ms": 0.094,
+      "runtime_dp_ms": 0.245
+    },
+    {
+      "scenario": 2,
+      "input_order": [
+        "Mumbai",
+        "Kochi",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Bengaluru",
+        "Kochi"
+      ],
+      "input_cost": 3600.0,
+      "optimal_cost": 2850.0,
+      "cost_saved": 750.0,
+      "pct_cost_saved": 20.83,
+      "input_time_hrs": 32.5,
+      "optimal_time_hrs": 25.5,
+      "runtime_input_ms": 0.042,
+      "runtime_dp_ms": 0.109
+    },
+    {
+      "scenario": 3,
+      "input_order": [
+        "Bengaluru",
+        "Mumbai",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Chennai",
+        "Mumbai"
+      ],
+      "input_cost": 4250.0,
+      "optimal_cost": 3100.0,
+      "cost_saved": 1150.0,
+      "pct_cost_saved": 27.06,
+      "input_time_hrs": 37.5,
+      "optimal_time_hrs": 27.0,
+      "runtime_input_ms": 0.04,
+      "runtime_dp_ms": 0.09
+    },
+    {
+      "scenario": 4,
+      "input_order": [
+        "Bengaluru",
+        "Kochi",
+        "Chennai",
+        "Goa",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kochi",
+        "Goa"
+      ],
+      "input_cost": 6500.0,
+      "optimal_cost": 5050.0,
+      "cost_saved": 1450.0,
+      "pct_cost_saved": 22.31,
+      "input_time_hrs": 56.5,
+      "optimal_time_hrs": 44.0,
+      "runtime_input_ms": 0.056,
+      "runtime_dp_ms": 0.261
+    },
+    {
+      "scenario": 5,
+      "input_order": [
+        "Goa",
+        "Bengaluru",
+        "Chennai",
+        "Mumbai",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Mumbai",
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "input_cost": 5650.0,
+      "optimal_cost": 4250.0,
+      "cost_saved": 1400.0,
+      "pct_cost_saved": 24.78,
+      "input_time_hrs": 49.5,
+      "optimal_time_hrs": 36.5,
+      "runtime_input_ms": 0.04,
+      "runtime_dp_ms": 0.217
+    },
+    {
+      "scenario": 6,
+      "input_order": [
+        "Chennai",
+        "Goa",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Chennai",
+        "Bengaluru",
+        "Goa"
+      ],
+      "input_cost": 3050.0,
+      "optimal_cost": 1850.0,
+      "cost_saved": 1200.0,
+      "pct_cost_saved": 39.34,
+      "input_time_hrs": 26.5,
+      "optimal_time_hrs": 16.0,
+      "runtime_input_ms": 0.033,
+      "runtime_dp_ms": 0.083
+    },
+    {
+      "scenario": 7,
+      "input_order": [
+        "Goa",
+        "Mumbai",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Mumbai",
+        "Kochi"
+      ],
+      "input_cost": 3700.0,
+      "optimal_cost": 3700.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 33.0,
+      "optimal_time_hrs": 33.0,
+      "runtime_input_ms": 0.026,
+      "runtime_dp_ms": 0.369
+    },
+    {
+      "scenario": 8,
+      "input_order": [
+        "Bengaluru",
+        "Hyderabad",
+        "Mumbai",
+        "Goa",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Chennai",
+        "Hyderabad",
+        "Mumbai",
+        "Goa"
+      ],
+      "input_cost": 5450.0,
+      "optimal_cost": 4400.0,
+      "cost_saved": 1050.0,
+      "pct_cost_saved": 19.27,
+      "input_time_hrs": 47.0,
+      "optimal_time_hrs": 38.0,
+      "runtime_input_ms": 0.048,
+      "runtime_dp_ms": 0.218
+    },
+    {
+      "scenario": 9,
+      "input_order": [
+        "Kochi",
+        "Chennai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Chennai",
+        "Hyderabad"
+      ],
+      "input_cost": 3050.0,
+      "optimal_cost": 2950.0,
+      "cost_saved": 100.0,
+      "pct_cost_saved": 3.28,
+      "input_time_hrs": 26.0,
+      "optimal_time_hrs": 25.5,
+      "runtime_input_ms": 0.043,
+      "runtime_dp_ms": 0.139
+    },
+    {
+      "scenario": 10,
+      "input_order": [
+        "Bengaluru",
+        "Chennai",
+        "Mumbai",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Chennai",
+        "Kochi",
+        "Mumbai"
+      ],
+      "input_cost": 5650.0,
+      "optimal_cost": 4500.0,
+      "cost_saved": 1150.0,
+      "pct_cost_saved": 20.35,
+      "input_time_hrs": 50.0,
+      "optimal_time_hrs": 40.0,
+      "runtime_input_ms": 0.049,
+      "runtime_dp_ms": 0.152
+    },
+    {
+      "scenario": 11,
+      "input_order": [
+        "Goa",
+        "Chennai",
+        "Mumbai",
+        "Kochi",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Kochi"
+      ],
+      "input_cost": 7900.0,
+      "optimal_cost": 4900.0,
+      "cost_saved": 3000.0,
+      "pct_cost_saved": 37.97,
+      "input_time_hrs": 70.0,
+      "optimal_time_hrs": 43.0,
+      "runtime_input_ms": 0.06,
+      "runtime_dp_ms": 0.243
+    },
+    {
+      "scenario": 12,
+      "input_order": [
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Goa",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Goa",
+        "Kochi",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "input_cost": 5700.0,
+      "optimal_cost": 4250.0,
+      "cost_saved": 1450.0,
+      "pct_cost_saved": 25.44,
+      "input_time_hrs": 50.5,
+      "optimal_time_hrs": 38.0,
+      "runtime_input_ms": 0.046,
+      "runtime_dp_ms": 0.231
+    },
+    {
+      "scenario": 13,
+      "input_order": [
+        "Goa",
+        "Kochi",
+        "Chennai",
+        "Mumbai"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Mumbai",
+        "Chennai",
+        "Kochi"
+      ],
+      "input_cost": 5150.0,
+      "optimal_cost": 4900.0,
+      "cost_saved": 250.0,
+      "pct_cost_saved": 4.85,
+      "input_time_hrs": 46.0,
+      "optimal_time_hrs": 43.0,
+      "runtime_input_ms": 0.034,
+      "runtime_dp_ms": 0.155
+    },
+    {
+      "scenario": 14,
+      "input_order": [
+        "Bengaluru",
+        "Goa",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Hyderabad",
+        "Goa"
+      ],
+      "input_cost": 3500.0,
+      "optimal_cost": 3400.0,
+      "cost_saved": 100.0,
+      "pct_cost_saved": 2.86,
+      "input_time_hrs": 30.0,
+      "optimal_time_hrs": 28.5,
+      "runtime_input_ms": 0.027,
+      "runtime_dp_ms": 0.094
+    },
+    {
+      "scenario": 15,
+      "input_order": [
+        "Kochi",
+        "Goa",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Chennai",
+        "Goa"
+      ],
+      "input_cost": 3250.0,
+      "optimal_cost": 3150.0,
+      "cost_saved": 100.0,
+      "pct_cost_saved": 3.08,
+      "input_time_hrs": 29.0,
+      "optimal_time_hrs": 27.5,
+      "runtime_input_ms": 0.023,
+      "runtime_dp_ms": 0.098
+    },
+    {
+      "scenario": 16,
+      "input_order": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Kochi"
+      ],
+      "input_cost": 3900.0,
+      "optimal_cost": 3900.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 34.0,
+      "optimal_time_hrs": 34.0,
+      "runtime_input_ms": 0.03,
+      "runtime_dp_ms": 0.145
+    },
+    {
+      "scenario": 17,
+      "input_order": [
+        "Kochi",
+        "Mumbai",
+        "Goa",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Chennai",
+        "Hyderabad",
+        "Mumbai",
+        "Goa"
+      ],
+      "input_cost": 7250.0,
+      "optimal_cost": 5050.0,
+      "cost_saved": 2200.0,
+      "pct_cost_saved": 30.34,
+      "input_time_hrs": 63.0,
+      "optimal_time_hrs": 44.0,
+      "runtime_input_ms": 0.036,
+      "runtime_dp_ms": 0.224
+    },
+    {
+      "scenario": 18,
+      "input_order": [
+        "Chennai",
+        "Mumbai",
+        "Hyderabad",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Chennai",
+        "Bengaluru",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "input_cost": 4900.0,
+      "optimal_cost": 3100.0,
+      "cost_saved": 1800.0,
+      "pct_cost_saved": 36.73,
+      "input_time_hrs": 42.5,
+      "optimal_time_hrs": 26.5,
+      "runtime_input_ms": 0.03,
+      "runtime_dp_ms": 0.136
+    },
+    {
+      "scenario": 19,
+      "input_order": [
+        "Mumbai",
+        "Chennai",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "input_cost": 3700.0,
+      "optimal_cost": 2600.0,
+      "cost_saved": 1100.0,
+      "pct_cost_saved": 29.73,
+      "input_time_hrs": 32.0,
+      "optimal_time_hrs": 22.5,
+      "runtime_input_ms": 0.021,
+      "runtime_dp_ms": 0.081
+    },
+    {
+      "scenario": 20,
+      "input_order": [
+        "Hyderabad",
+        "Kochi",
+        "Mumbai",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Hyderabad",
+        "Mumbai",
+        "Goa",
+        "Kochi"
+      ],
+      "input_cost": 5850.0,
+      "optimal_cost": 3900.0,
+      "cost_saved": 1950.0,
+      "pct_cost_saved": 33.33,
+      "input_time_hrs": 51.5,
+      "optimal_time_hrs": 35.0,
+      "runtime_input_ms": 0.029,
+      "runtime_dp_ms": 0.142
+    },
+    {
+      "scenario": 21,
+      "input_order": [
+        "Mumbai",
+        "Bengaluru",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Goa",
+        "Bengaluru"
+      ],
+      "input_cost": 3000.0,
+      "optimal_cost": 2350.0,
+      "cost_saved": 650.0,
+      "pct_cost_saved": 21.67,
+      "input_time_hrs": 26.5,
+      "optimal_time_hrs": 20.5,
+      "runtime_input_ms": 0.025,
+      "runtime_dp_ms": 0.078
+    },
+    {
+      "scenario": 22,
+      "input_order": [
+        "Goa",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Chennai",
+        "Hyderabad"
+      ],
+      "input_cost": 3550.0,
+      "optimal_cost": 3100.0,
+      "cost_saved": 450.0,
+      "pct_cost_saved": 12.68,
+      "input_time_hrs": 30.0,
+      "optimal_time_hrs": 26.5,
+      "runtime_input_ms": 0.058,
+      "runtime_dp_ms": 0.164
+    },
+    {
+      "scenario": 23,
+      "input_order": [
+        "Mumbai",
+        "Goa",
+        "Chennai",
+        "Kochi",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Goa",
+        "Kochi",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "input_cost": 5350.0,
+      "optimal_cost": 4250.0,
+      "cost_saved": 1100.0,
+      "pct_cost_saved": 20.56,
+      "input_time_hrs": 47.0,
+      "optimal_time_hrs": 38.0,
+      "runtime_input_ms": 0.043,
+      "runtime_dp_ms": 0.259
+    },
+    {
+      "scenario": 24,
+      "input_order": [
+        "Kochi",
+        "Mumbai",
+        "Chennai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Chennai",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "input_cost": 6750.0,
+      "optimal_cost": 4300.0,
+      "cost_saved": 2450.0,
+      "pct_cost_saved": 36.3,
+      "input_time_hrs": 59.0,
+      "optimal_time_hrs": 37.5,
+      "runtime_input_ms": 0.048,
+      "runtime_dp_ms": 0.218
+    },
+    {
+      "scenario": 25,
+      "input_order": [
+        "Bengaluru",
+        "Kochi",
+        "Goa",
+        "Chennai",
+        "Mumbai"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Chennai",
+        "Kochi",
+        "Goa",
+        "Mumbai"
+      ],
+      "input_cost": 6750.0,
+      "optimal_cost": 4500.0,
+      "cost_saved": 2250.0,
+      "pct_cost_saved": 33.33,
+      "input_time_hrs": 60.0,
+      "optimal_time_hrs": 40.0,
+      "runtime_input_ms": 0.048,
+      "runtime_dp_ms": 0.231
+    },
+    {
+      "scenario": 26,
+      "input_order": [
+        "Chennai",
+        "Bengaluru",
+        "Mumbai",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Chennai",
+        "Bengaluru",
+        "Goa",
+        "Mumbai"
+      ],
+      "input_cost": 3600.0,
+      "optimal_cost": 3000.0,
+      "cost_saved": 600.0,
+      "pct_cost_saved": 16.67,
+      "input_time_hrs": 31.5,
+      "optimal_time_hrs": 26.0,
+      "runtime_input_ms": 0.035,
+      "runtime_dp_ms": 0.136
+    },
+    {
+      "scenario": 27,
+      "input_order": [
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai",
+        "Kochi",
+        "Mumbai"
+      ],
+      "optimal_order": [
+        "Hyderabad",
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Kochi"
+      ],
+      "input_cost": 5600.0,
+      "optimal_cost": 5100.0,
+      "cost_saved": 500.0,
+      "pct_cost_saved": 8.93,
+      "input_time_hrs": 49.0,
+      "optimal_time_hrs": 45.0,
+      "runtime_input_ms": 0.036,
+      "runtime_dp_ms": 0.218
+    },
+    {
+      "scenario": 28,
+      "input_order": [
+        "Kochi",
+        "Mumbai",
+        "Hyderabad",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "input_cost": 5000.0,
+      "optimal_cost": 3500.0,
+      "cost_saved": 1500.0,
+      "pct_cost_saved": 30.0,
+      "input_time_hrs": 44.0,
+      "optimal_time_hrs": 30.5,
+      "runtime_input_ms": 0.029,
+      "runtime_dp_ms": 0.137
+    },
+    {
+      "scenario": 29,
+      "input_order": [
+        "Goa",
+        "Hyderabad",
+        "Mumbai",
+        "Chennai",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Kochi"
+      ],
+      "input_cost": 7400.0,
+      "optimal_cost": 5050.0,
+      "cost_saved": 2350.0,
+      "pct_cost_saved": 31.76,
+      "input_time_hrs": 64.5,
+      "optimal_time_hrs": 44.0,
+      "runtime_input_ms": 0.038,
+      "runtime_dp_ms": 0.225
+    },
+    {
+      "scenario": 30,
+      "input_order": [
+        "Bengaluru",
+        "Goa",
+        "Mumbai"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Goa",
+        "Mumbai"
+      ],
+      "input_cost": 2350.0,
+      "optimal_cost": 2350.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 20.5,
+      "optimal_time_hrs": 20.5,
+      "runtime_input_ms": 0.02,
+      "runtime_dp_ms": 0.074
+    },
+    {
+      "scenario": 31,
+      "input_order": [
+        "Kochi",
+        "Chennai",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "input_cost": 1950.0,
+      "optimal_cost": 1700.0,
+      "cost_saved": 250.0,
+      "pct_cost_saved": 12.82,
+      "input_time_hrs": 17.0,
+      "optimal_time_hrs": 15.0,
+      "runtime_input_ms": 0.028,
+      "runtime_dp_ms": 0.079
+    },
+    {
+      "scenario": 32,
+      "input_order": [
+        "Bengaluru",
+        "Mumbai",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Goa",
+        "Mumbai"
+      ],
+      "input_cost": 2950.0,
+      "optimal_cost": 2350.0,
+      "cost_saved": 600.0,
+      "pct_cost_saved": 20.34,
+      "input_time_hrs": 26.0,
+      "optimal_time_hrs": 20.5,
+      "runtime_input_ms": 0.021,
+      "runtime_dp_ms": 0.077
+    },
+    {
+      "scenario": 33,
+      "input_order": [
+        "Goa",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Chennai",
+        "Hyderabad"
+      ],
+      "input_cost": 3550.0,
+      "optimal_cost": 3100.0,
+      "cost_saved": 450.0,
+      "pct_cost_saved": 12.68,
+      "input_time_hrs": 30.0,
+      "optimal_time_hrs": 26.5,
+      "runtime_input_ms": 0.032,
+      "runtime_dp_ms": 0.102
+    },
+    {
+      "scenario": 34,
+      "input_order": [
+        "Kochi",
+        "Mumbai",
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Chennai",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "input_cost": 5650.0,
+      "optimal_cost": 4300.0,
+      "cost_saved": 1350.0,
+      "pct_cost_saved": 23.89,
+      "input_time_hrs": 49.5,
+      "optimal_time_hrs": 37.5,
+      "runtime_input_ms": 0.037,
+      "runtime_dp_ms": 0.23
+    },
+    {
+      "scenario": 35,
+      "input_order": [
+        "Bengaluru",
+        "Hyderabad",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Hyderabad",
+        "Goa"
+      ],
+      "input_cost": 3400.0,
+      "optimal_cost": 3400.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 28.5,
+      "optimal_time_hrs": 28.5,
+      "runtime_input_ms": 0.023,
+      "runtime_dp_ms": 0.087
+    },
+    {
+      "scenario": 36,
+      "input_order": [
+        "Mumbai",
+        "Bengaluru",
+        "Kochi",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Hyderabad",
+        "Bengaluru",
+        "Kochi"
+      ],
+      "input_cost": 5000.0,
+      "optimal_cost": 3500.0,
+      "cost_saved": 1500.0,
+      "pct_cost_saved": 30.0,
+      "input_time_hrs": 44.0,
+      "optimal_time_hrs": 30.5,
+      "runtime_input_ms": 0.032,
+      "runtime_dp_ms": 0.147
+    },
+    {
+      "scenario": 37,
+      "input_order": [
+        "Chennai",
+        "Mumbai",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Chennai",
+        "Kochi",
+        "Mumbai"
+      ],
+      "input_cost": 5000.0,
+      "optimal_cost": 3850.0,
+      "cost_saved": 1150.0,
+      "pct_cost_saved": 23.0,
+      "input_time_hrs": 44.5,
+      "optimal_time_hrs": 34.5,
+      "runtime_input_ms": 0.025,
+      "runtime_dp_ms": 0.093
+    },
+    {
+      "scenario": 38,
+      "input_order": [
+        "Hyderabad",
+        "Chennai",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Hyderabad",
+        "Chennai",
+        "Goa"
+      ],
+      "input_cost": 3100.0,
+      "optimal_cost": 3100.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 26.5,
+      "optimal_time_hrs": 26.5,
+      "runtime_input_ms": 0.025,
+      "runtime_dp_ms": 0.091
+    },
+    {
+      "scenario": 39,
+      "input_order": [
+        "Hyderabad",
+        "Kochi",
+        "Bengaluru"
+      ],
+      "optimal_order": [
+        "Hyderabad",
+        "Bengaluru",
+        "Kochi"
+      ],
+      "input_cost": 3200.0,
+      "optimal_cost": 2150.0,
+      "cost_saved": 1050.0,
+      "pct_cost_saved": 32.81,
+      "input_time_hrs": 28.0,
+      "optimal_time_hrs": 18.5,
+      "runtime_input_ms": 0.021,
+      "runtime_dp_ms": 0.129
+    },
+    {
+      "scenario": 40,
+      "input_order": [
+        "Chennai",
+        "Mumbai",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Chennai",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "input_cost": 3800.0,
+      "optimal_cost": 2600.0,
+      "cost_saved": 1200.0,
+      "pct_cost_saved": 31.58,
+      "input_time_hrs": 33.5,
+      "optimal_time_hrs": 22.5,
+      "runtime_input_ms": 0.021,
+      "runtime_dp_ms": 0.083
+    },
+    {
+      "scenario": 41,
+      "input_order": [
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "input_cost": 1750.0,
+      "optimal_cost": 1750.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 14.5,
+      "optimal_time_hrs": 14.5,
+      "runtime_input_ms": 0.02,
+      "runtime_dp_ms": 0.072
+    },
+    {
+      "scenario": 42,
+      "input_order": [
+        "Goa",
+        "Hyderabad",
+        "Mumbai",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Goa",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "input_cost": 6100.0,
+      "optimal_cost": 3750.0,
+      "cost_saved": 2350.0,
+      "pct_cost_saved": 38.52,
+      "input_time_hrs": 53.0,
+      "optimal_time_hrs": 32.5,
+      "runtime_input_ms": 0.03,
+      "runtime_dp_ms": 0.143
+    },
+    {
+      "scenario": 43,
+      "input_order": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Bengaluru",
+        "Kochi"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Bengaluru",
+        "Kochi"
+      ],
+      "input_cost": 4300.0,
+      "optimal_cost": 4300.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 37.5,
+      "optimal_time_hrs": 37.5,
+      "runtime_input_ms": 0.035,
+      "runtime_dp_ms": 0.22
+    },
+    {
+      "scenario": 44,
+      "input_order": [
+        "Mumbai",
+        "Kochi",
+        "Bengaluru",
+        "Goa",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Mumbai",
+        "Goa",
+        "Kochi",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "input_cost": 6650.0,
+      "optimal_cost": 4250.0,
+      "cost_saved": 2400.0,
+      "pct_cost_saved": 36.09,
+      "input_time_hrs": 59.0,
+      "optimal_time_hrs": 38.0,
+      "runtime_input_ms": 0.037,
+      "runtime_dp_ms": 0.219
+    },
+    {
+      "scenario": 45,
+      "input_order": [
+        "Hyderabad",
+        "Kochi",
+        "Chennai",
+        "Bengaluru",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Hyderabad",
+        "Chennai",
+        "Bengaluru",
+        "Kochi",
+        "Goa"
+      ],
+      "input_cost": 5300.0,
+      "optimal_cost": 4350.0,
+      "cost_saved": 950.0,
+      "pct_cost_saved": 17.92,
+      "input_time_hrs": 46.0,
+      "optimal_time_hrs": 38.5,
+      "runtime_input_ms": 0.039,
+      "runtime_dp_ms": 0.217
+    },
+    {
+      "scenario": 46,
+      "input_order": [
+        "Bengaluru",
+        "Chennai",
+        "Hyderabad",
+        "Mumbai",
+        "Goa"
+      ],
+      "optimal_order": [
+        "Bengaluru",
+        "Chennai",
+        "Hyderabad",
+        "Mumbai",
+        "Goa"
+      ],
+      "input_cost": 4400.0,
+      "optimal_cost": 4400.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 38.0,
+      "optimal_time_hrs": 38.0,
+      "runtime_input_ms": 0.032,
+      "runtime_dp_ms": 0.235
+    },
+    {
+      "scenario": 47,
+      "input_order": [
+        "Kochi",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "input_cost": 2150.0,
+      "optimal_cost": 2150.0,
+      "cost_saved": 0.0,
+      "pct_cost_saved": 0.0,
+      "input_time_hrs": 18.5,
+      "optimal_time_hrs": 18.5,
+      "runtime_input_ms": 0.024,
+      "runtime_dp_ms": 0.08
+    },
+    {
+      "scenario": 48,
+      "input_order": [
+        "Kochi",
+        "Goa",
+        "Mumbai",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Chennai",
+        "Bengaluru",
+        "Goa",
+        "Mumbai"
+      ],
+      "input_cost": 5000.0,
+      "optimal_cost": 4300.0,
+      "cost_saved": 700.0,
+      "pct_cost_saved": 14.0,
+      "input_time_hrs": 44.5,
+      "optimal_time_hrs": 37.5,
+      "runtime_input_ms": 0.052,
+      "runtime_dp_ms": 0.229
+    },
+    {
+      "scenario": 49,
+      "input_order": [
+        "Chennai",
+        "Goa",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "optimal_order": [
+        "Chennai",
+        "Hyderabad",
+        "Mumbai",
+        "Goa"
+      ],
+      "input_cost": 5500.0,
+      "optimal_cost": 3750.0,
+      "cost_saved": 1750.0,
+      "pct_cost_saved": 31.82,
+      "input_time_hrs": 47.5,
+      "optimal_time_hrs": 32.5,
+      "runtime_input_ms": 0.046,
+      "runtime_dp_ms": 0.147
+    },
+    {
+      "scenario": 50,
+      "input_order": [
+        "Kochi",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "optimal_order": [
+        "Kochi",
+        "Bengaluru",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "input_cost": 5450.0,
+      "optimal_cost": 3500.0,
+      "cost_saved": 1950.0,
+      "pct_cost_saved": 35.78,
+      "input_time_hrs": 48.0,
+      "optimal_time_hrs": 30.5,
+      "runtime_input_ms": 0.031,
+      "runtime_dp_ms": 0.141
+    }
+  ],
+  "budget_scenarios": [
+    {
+      "scenario": 1,
+      "city": "Chennai",
+      "budget": 25732,
+      "dp_utility": 14.4,
+      "greedy_utility": 14.1,
+      "dp_cost": 24300,
+      "greedy_cost": 15700,
+      "util_diff": 0.3,
+      "pct_util_gain": 2.13,
+      "runtime_dp_ms": 20.073,
+      "runtime_greedy_ms": 0.036
+    },
+    {
+      "scenario": 2,
+      "city": "Kochi",
+      "budget": 29221,
+      "dp_utility": 14.4,
+      "greedy_utility": 14.4,
+      "dp_cost": 27200,
+      "greedy_cost": 27200,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 22.161,
+      "runtime_greedy_ms": 0.031
+    },
+    {
+      "scenario": 3,
+      "city": "Chennai",
+      "budget": 18159,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15700,
+      "greedy_cost": 15700,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 13.617,
+      "runtime_greedy_ms": 0.031
+    },
+    {
+      "scenario": 4,
+      "city": "Chennai",
+      "budget": 16319,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15700,
+      "greedy_cost": 15700,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 12.015,
+      "runtime_greedy_ms": 0.021
+    },
+    {
+      "scenario": 5,
+      "city": "Goa",
+      "budget": 20610,
+      "dp_utility": 13.9,
+      "greedy_utility": 13.9,
+      "dp_cost": 12300,
+      "greedy_cost": 12300,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 13.888,
+      "runtime_greedy_ms": 0.022
+    },
+    {
+      "scenario": 6,
+      "city": "Bengaluru",
+      "budget": 26618,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 14800,
+      "greedy_cost": 14800,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 19.527,
+      "runtime_greedy_ms": 0.025
+    },
+    {
+      "scenario": 7,
+      "city": "Bengaluru",
+      "budget": 31828,
+      "dp_utility": 14.3,
+      "greedy_utility": 14.1,
+      "dp_cost": 30400,
+      "greedy_cost": 14800,
+      "util_diff": 0.2,
+      "pct_util_gain": 1.42,
+      "runtime_dp_ms": 24.531,
+      "runtime_greedy_ms": 0.032
+    },
+    {
+      "scenario": 8,
+      "city": "Mumbai",
+      "budget": 42685,
+      "dp_utility": 14.5,
+      "greedy_utility": 14.3,
+      "dp_cost": 39100,
+      "greedy_cost": 22500,
+      "util_diff": 0.2,
+      "pct_util_gain": 1.4,
+      "runtime_dp_ms": 32.834,
+      "runtime_greedy_ms": 0.032
+    },
+    {
+      "scenario": 9,
+      "city": "Mumbai",
+      "budget": 17085,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15600,
+      "greedy_cost": 15600,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 11.402,
+      "runtime_greedy_ms": 0.028
+    },
+    {
+      "scenario": 10,
+      "city": "Goa",
+      "budget": 32114,
+      "dp_utility": 14.2,
+      "greedy_utility": 14.2,
+      "dp_cost": 24500,
+      "greedy_cost": 24500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 24.211,
+      "runtime_greedy_ms": 0.029
+    },
+    {
+      "scenario": 11,
+      "city": "Mumbai",
+      "budget": 19646,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15600,
+      "greedy_cost": 15600,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 14.218,
+      "runtime_greedy_ms": 0.024
+    },
+    {
+      "scenario": 12,
+      "city": "Chennai",
+      "budget": 16747,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15700,
+      "greedy_cost": 15700,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 12.205,
+      "runtime_greedy_ms": 0.02
+    },
+    {
+      "scenario": 13,
+      "city": "Goa",
+      "budget": 6065,
+      "dp_utility": 13.4,
+      "greedy_utility": 13.4,
+      "dp_cost": 5550,
+      "greedy_cost": 5550,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 3.059,
+      "runtime_greedy_ms": 0.013
+    },
+    {
+      "scenario": 14,
+      "city": "Goa",
+      "budget": 6737,
+      "dp_utility": 13.5,
+      "greedy_utility": 13.5,
+      "dp_cost": 6450,
+      "greedy_cost": 6450,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 3.523,
+      "runtime_greedy_ms": 0.012
+    },
+    {
+      "scenario": 15,
+      "city": "Mumbai",
+      "budget": 34867,
+      "dp_utility": 14.3,
+      "greedy_utility": 14.3,
+      "dp_cost": 22500,
+      "greedy_cost": 22500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 27.194,
+      "runtime_greedy_ms": 0.022
+    },
+    {
+      "scenario": 16,
+      "city": "Chennai",
+      "budget": 9681,
+      "dp_utility": 13.5,
+      "greedy_utility": 13.5,
+      "dp_cost": 6900,
+      "greedy_cost": 6900,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 6.051,
+      "runtime_greedy_ms": 0.014
+    },
+    {
+      "scenario": 17,
+      "city": "Kochi",
+      "budget": 27745,
+      "dp_utility": 14.4,
+      "greedy_utility": 14.4,
+      "dp_cost": 27200,
+      "greedy_cost": 27200,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 20.171,
+      "runtime_greedy_ms": 0.018
+    },
+    {
+      "scenario": 18,
+      "city": "Bengaluru",
+      "budget": 8905,
+      "dp_utility": 13.6,
+      "greedy_utility": 13.6,
+      "dp_cost": 7250,
+      "greedy_cost": 7250,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 5.213,
+      "runtime_greedy_ms": 0.014
+    },
+    {
+      "scenario": 19,
+      "city": "Kochi",
+      "budget": 5733,
+      "dp_utility": 13.3,
+      "greedy_utility": 13.3,
+      "dp_cost": 4050,
+      "greedy_cost": 4050,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 2.786,
+      "runtime_greedy_ms": 0.012
+    },
+    {
+      "scenario": 20,
+      "city": "Goa",
+      "budget": 38656,
+      "dp_utility": 14.3,
+      "greedy_utility": 14.2,
+      "dp_cost": 33800,
+      "greedy_cost": 24500,
+      "util_diff": 0.1,
+      "pct_util_gain": 0.7,
+      "runtime_dp_ms": 28.882,
+      "runtime_greedy_ms": 0.02
+    },
+    {
+      "scenario": 21,
+      "city": "Mumbai",
+      "budget": 24443,
+      "dp_utility": 14.3,
+      "greedy_utility": 14.3,
+      "dp_cost": 22500,
+      "greedy_cost": 22500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 17.938,
+      "runtime_greedy_ms": 0.045
+    },
+    {
+      "scenario": 22,
+      "city": "Hyderabad",
+      "budget": 1962,
+      "dp_utility": 12.3,
+      "greedy_utility": 12.3,
+      "dp_cost": 1250,
+      "greedy_cost": 1250,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 1.057,
+      "runtime_greedy_ms": 0.011
+    },
+    {
+      "scenario": 23,
+      "city": "Mumbai",
+      "budget": 21708,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15600,
+      "greedy_cost": 15600,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 14.743,
+      "runtime_greedy_ms": 0.023
+    },
+    {
+      "scenario": 24,
+      "city": "Chennai",
+      "budget": 19274,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 15700,
+      "greedy_cost": 15700,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 13.474,
+      "runtime_greedy_ms": 0.024
+    },
+    {
+      "scenario": 25,
+      "city": "Bengaluru",
+      "budget": 25508,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 14800,
+      "greedy_cost": 14800,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 18.528,
+      "runtime_greedy_ms": 0.024
+    },
+    {
+      "scenario": 26,
+      "city": "Bengaluru",
+      "budget": 7333,
+      "dp_utility": 13.6,
+      "greedy_utility": 13.6,
+      "dp_cost": 7250,
+      "greedy_cost": 7250,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 4.018,
+      "runtime_greedy_ms": 0.015
+    },
+    {
+      "scenario": 27,
+      "city": "Kochi",
+      "budget": 12391,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 11400,
+      "greedy_cost": 11400,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 7.502,
+      "runtime_greedy_ms": 0.016
+    },
+    {
+      "scenario": 28,
+      "city": "Kochi",
+      "budget": 14752,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 11400,
+      "greedy_cost": 11400,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 9.056,
+      "runtime_greedy_ms": 0.014
+    },
+    {
+      "scenario": 29,
+      "city": "Bengaluru",
+      "budget": 17966,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 14800,
+      "greedy_cost": 14800,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 12.228,
+      "runtime_greedy_ms": 0.018
+    },
+    {
+      "scenario": 30,
+      "city": "Kochi",
+      "budget": 37871,
+      "dp_utility": 14.4,
+      "greedy_utility": 14.4,
+      "dp_cost": 27200,
+      "greedy_cost": 27200,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 29.625,
+      "runtime_greedy_ms": 0.024
+    },
+    {
+      "scenario": 31,
+      "city": "Bengaluru",
+      "budget": 5578,
+      "dp_utility": 13.3,
+      "greedy_utility": 13.3,
+      "dp_cost": 4000,
+      "greedy_cost": 4000,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 2.64,
+      "runtime_greedy_ms": 0.013
+    },
+    {
+      "scenario": 32,
+      "city": "Bengaluru",
+      "budget": 35415,
+      "dp_utility": 14.5,
+      "greedy_utility": 14.5,
+      "dp_cost": 34000,
+      "greedy_cost": 34000,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 28.902,
+      "runtime_greedy_ms": 0.029
+    },
+    {
+      "scenario": 33,
+      "city": "Kochi",
+      "budget": 10241,
+      "dp_utility": 13.8,
+      "greedy_utility": 13.8,
+      "dp_cost": 8600,
+      "greedy_cost": 8600,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 6.489,
+      "runtime_greedy_ms": 0.016
+    },
+    {
+      "scenario": 34,
+      "city": "Hyderabad",
+      "budget": 14228,
+      "dp_utility": 14.0,
+      "greedy_utility": 14.0,
+      "dp_cost": 9500,
+      "greedy_cost": 9500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 9.525,
+      "runtime_greedy_ms": 0.016
+    },
+    {
+      "scenario": 35,
+      "city": "Hyderabad",
+      "budget": 28691,
+      "dp_utility": 14.2,
+      "greedy_utility": 14.2,
+      "dp_cost": 14500,
+      "greedy_cost": 14500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 21.183,
+      "runtime_greedy_ms": 0.021
+    },
+    {
+      "scenario": 36,
+      "city": "Hyderabad",
+      "budget": 23986,
+      "dp_utility": 14.2,
+      "greedy_utility": 14.2,
+      "dp_cost": 14500,
+      "greedy_cost": 14500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 17.733,
+      "runtime_greedy_ms": 0.018
+    },
+    {
+      "scenario": 37,
+      "city": "Kochi",
+      "budget": 30970,
+      "dp_utility": 14.4,
+      "greedy_utility": 14.4,
+      "dp_cost": 27200,
+      "greedy_cost": 27200,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 23.315,
+      "runtime_greedy_ms": 0.025
+    },
+    {
+      "scenario": 38,
+      "city": "Hyderabad",
+      "budget": 18121,
+      "dp_utility": 14.2,
+      "greedy_utility": 14.2,
+      "dp_cost": 14500,
+      "greedy_cost": 14500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 13.2,
+      "runtime_greedy_ms": 0.017
+    },
+    {
+      "scenario": 39,
+      "city": "Bengaluru",
+      "budget": 2687,
+      "dp_utility": 12.9,
+      "greedy_utility": 12.9,
+      "dp_cost": 2050,
+      "greedy_cost": 2050,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 1.103,
+      "runtime_greedy_ms": 0.009
+    },
+    {
+      "scenario": 40,
+      "city": "Hyderabad",
+      "budget": 33296,
+      "dp_utility": 14.2,
+      "greedy_utility": 14.2,
+      "dp_cost": 14500,
+      "greedy_cost": 14500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 26.784,
+      "runtime_greedy_ms": 0.021
+    },
+    {
+      "scenario": 41,
+      "city": "Hyderabad",
+      "budget": 1891,
+      "dp_utility": 12.3,
+      "greedy_utility": 12.3,
+      "dp_cost": 1250,
+      "greedy_cost": 1250,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 0.656,
+      "runtime_greedy_ms": 0.006
+    },
+    {
+      "scenario": 42,
+      "city": "Mumbai",
+      "budget": 38572,
+      "dp_utility": 14.3,
+      "greedy_utility": 14.3,
+      "dp_cost": 22500,
+      "greedy_cost": 22500,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 29.31,
+      "runtime_greedy_ms": 0.02
+    },
+    {
+      "scenario": 43,
+      "city": "Chennai",
+      "budget": 3516,
+      "dp_utility": 12.7,
+      "greedy_utility": 12.7,
+      "dp_cost": 2100,
+      "greedy_cost": 2100,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 1.498,
+      "runtime_greedy_ms": 0.01
+    },
+    {
+      "scenario": 44,
+      "city": "Bengaluru",
+      "budget": 5006,
+      "dp_utility": 13.3,
+      "greedy_utility": 13.3,
+      "dp_cost": 4000,
+      "greedy_cost": 4000,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 2.358,
+      "runtime_greedy_ms": 0.012
+    },
+    {
+      "scenario": 45,
+      "city": "Chennai",
+      "budget": 3845,
+      "dp_utility": 13.1,
+      "greedy_utility": 13.1,
+      "dp_cost": 3600,
+      "greedy_cost": 3600,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 1.675,
+      "runtime_greedy_ms": 0.012
+    },
+    {
+      "scenario": 46,
+      "city": "Kochi",
+      "budget": 40532,
+      "dp_utility": 14.6,
+      "greedy_utility": 14.6,
+      "dp_cost": 39000,
+      "greedy_cost": 39000,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 34.501,
+      "runtime_greedy_ms": 0.024
+    },
+    {
+      "scenario": 47,
+      "city": "Mumbai",
+      "budget": 40401,
+      "dp_utility": 14.5,
+      "greedy_utility": 14.3,
+      "dp_cost": 39100,
+      "greedy_cost": 22500,
+      "util_diff": 0.2,
+      "pct_util_gain": 1.4,
+      "runtime_dp_ms": 31.979,
+      "runtime_greedy_ms": 0.032
+    },
+    {
+      "scenario": 48,
+      "city": "Chennai",
+      "budget": 10303,
+      "dp_utility": 13.9,
+      "greedy_utility": 13.9,
+      "dp_cost": 10300,
+      "greedy_cost": 10300,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 6.429,
+      "runtime_greedy_ms": 0.023
+    },
+    {
+      "scenario": 49,
+      "city": "Bengaluru",
+      "budget": 2330,
+      "dp_utility": 12.9,
+      "greedy_utility": 12.9,
+      "dp_cost": 2050,
+      "greedy_cost": 2050,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 0.864,
+      "runtime_greedy_ms": 0.01
+    },
+    {
+      "scenario": 50,
+      "city": "Kochi",
+      "budget": 15539,
+      "dp_utility": 14.1,
+      "greedy_utility": 14.1,
+      "dp_cost": 11400,
+      "greedy_cost": 11400,
+      "util_diff": 0.0,
+      "pct_util_gain": 0.0,
+      "runtime_dp_ms": 9.624,
+      "runtime_greedy_ms": 0.021
+    }
+  ]
+}

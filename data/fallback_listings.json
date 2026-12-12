@@ -1,0 +1,472 @@
+{
+  "cities": {
+    "Hyderabad": {
+      "coordinates": {
+        "lat": 17.3850,
+        "lng": 78.4867
+      },
+      "transport": [
+        {
+          "tier": "budget",
+          "name": "TSRTC Metro & City Bus Pass",
+          "cost": 150,
+          "rating": 3.9
+        },
+        {
+          "tier": "standard",
+          "name": "Ola/Uber Pre-booked City Cab",
+          "cost": 1200,
+          "rating": 4.4
+        },
+        {
+          "tier": "premium",
+          "name": "Chauffeur Driven Luxury Sedan (8h)",
+          "cost": 3800,
+          "rating": 4.8
+        }
+      ],
+      "accommodation": [
+        {
+          "tier": "budget",
+          "name": "Nomads Backpacker Hostel Banjara",
+          "cost": 750,
+          "rating": 4.1
+        },
+        {
+          "tier": "standard",
+          "name": "Lemon Tree Premier Hitec City",
+          "cost": 4200,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "Taj Falaknuma Palace Heritage Suite",
+          "cost": 28000,
+          "rating": 4.9
+        }
+      ],
+      "activities": [
+        {
+          "tier": "budget",
+          "name": "Golconda Fort & Qutb Shahi Tombs Walking Tour",
+          "cost": 350,
+          "rating": 4.3
+        },
+        {
+          "tier": "standard",
+          "name": "Old City Biryani & Heritage Food Trail",
+          "cost": 1500,
+          "rating": 4.7
+        },
+        {
+          "tier": "premium",
+          "name": "Private Charminar Royal Nizam VIP Experience",
+          "cost": 6500,
+          "rating": 4.9
+        }
+      ]
+    },
+    "Bengaluru": {
+      "coordinates": {
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "transport": [
+        {
+          "tier": "budget",
+          "name": "Namma Metro Smart Card Daily Pass",
+          "cost": 120,
+          "rating": 4.3
+        },
+        {
+          "tier": "standard",
+          "name": "Airport AC Electric Bus & Uber Connect",
+          "cost": 950,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "Private Executive SUV Hire",
+          "cost": 4200,
+          "rating": 4.8
+        }
+      ],
+      "accommodation": [
+        {
+          "tier": "budget",
+          "name": "Zostel Bengaluru Indiranagar",
+          "cost": 850,
+          "rating": 4.2
+        },
+        {
+          "tier": "standard",
+          "name": "The Chancery Pavilion Residency Road",
+          "cost": 4800,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "The Leela Palace Bengaluru",
+          "cost": 24000,
+          "rating": 4.9
+        }
+      ],
+      "activities": [
+        {
+          "tier": "budget",
+          "name": "Lalbagh Botanical Gardens & Cubbon Park Walk",
+          "cost": 250,
+          "rating": 4.2
+        },
+        {
+          "tier": "standard",
+          "name": "Indiranagar Craft Microbrewery & Pub Crawl",
+          "cost": 2200,
+          "rating": 4.6
+        },
+        {
+          "tier": "premium",
+          "name": "Private Guided Bangalore Palace & Silk Masterclass",
+          "cost": 5800,
+          "rating": 4.8
+        }
+      ]
+    },
+    "Chennai": {
+      "coordinates": {
+        "lat": 13.0827,
+        "lng": 80.2707
+      },
+      "transport": [
+        {
+          "tier": "budget",
+          "name": "Chennai Metro & Local Suburban Rail Pass",
+          "cost": 100,
+          "rating": 4.0
+        },
+        {
+          "tier": "standard",
+          "name": "FastTrack / Ola AC Sedan Rental",
+          "cost": 1100,
+          "rating": 4.4
+        },
+        {
+          "tier": "premium",
+          "name": "Mercedes Private Coastal Chauffeur",
+          "cost": 4500,
+          "rating": 4.8
+        }
+      ],
+      "accommodation": [
+        {
+          "tier": "budget",
+          "name": "Red Lollipop Hostel Mylapore",
+          "cost": 700,
+          "rating": 4.0
+        },
+        {
+          "tier": "standard",
+          "name": "The Residency Towers T. Nagar",
+          "cost": 4000,
+          "rating": 4.4
+        },
+        {
+          "tier": "premium",
+          "name": "Taj Coromandel Nungambakkam",
+          "cost": 18000,
+          "rating": 4.9
+        }
+      ],
+      "activities": [
+        {
+          "tier": "budget",
+          "name": "Mylapore Kapaleeshwarar Heritage Walk",
+          "cost": 300,
+          "rating": 4.3
+        },
+        {
+          "tier": "standard",
+          "name": "Mahabalipuram Shore Temple Day Excursion",
+          "cost": 1800,
+          "rating": 4.7
+        },
+        {
+          "tier": "premium",
+          "name": "Private Catamaran Sunset Cruise at ECR Coast",
+          "cost": 7200,
+          "rating": 4.9
+        }
+      ]
+    },
+    "Mumbai": {
+      "coordinates": {
+        "lat": 19.0760,
+        "lng": 72.8777
+      },
+      "transport": [
+        {
+          "tier": "budget",
+          "name": "Mumbai Local Train & BEST AC Bus Pass",
+          "cost": 150,
+          "rating": 4.1
+        },
+        {
+          "tier": "standard",
+          "name": "Kaali-Peeli & Uber Premier Fleet Access",
+          "cost": 1400,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "Private Chauffeur Fortuner / Audi Hire",
+          "cost": 5500,
+          "rating": 4.8
+        }
+      ],
+      "accommodation": [
+        {
+          "tier": "budget",
+          "name": "Horn Ok Please Hostel Bandra",
+          "cost": 1100,
+          "rating": 4.3
+        },
+        {
+          "tier": "standard",
+          "name": "Trident Hotel Bandra Kurla Complex",
+          "cost": 8500,
+          "rating": 4.6
+        },
+        {
+          "tier": "premium",
+          "name": "The Taj Mahal Palace & Tower Colaba",
+          "cost": 32000,
+          "rating": 5.0
+        }
+      ],
+      "activities": [
+        {
+          "tier": "budget",
+          "name": "Colaba & Marine Drive Sunset Walking Tour",
+          "cost": 400,
+          "rating": 4.4
+        },
+        {
+          "tier": "standard",
+          "name": "Dharavi Community & Street Food Trail",
+          "cost": 1600,
+          "rating": 4.7
+        },
+        {
+          "tier": "premium",
+          "name": "Private Yacht Sailing Experience at Gateway of India",
+          "cost": 8500,
+          "rating": 4.9
+        }
+      ]
+    },
+    "Goa": {
+      "coordinates": {
+        "lat": 15.4909,
+        "lng": 73.8278
+      },
+      "transport": [
+        {
+          "tier": "budget",
+          "name": "Rented Geared Scooter (Activa/Vespa)",
+          "cost": 450,
+          "rating": 4.2
+        },
+        {
+          "tier": "standard",
+          "name": "Self-Drive Thar / Swift Hatchback",
+          "cost": 1800,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "Open-Top Convertible & Private Airport Transfers",
+          "cost": 5000,
+          "rating": 4.8
+        }
+      ],
+      "accommodation": [
+        {
+          "tier": "budget",
+          "name": "Jungle by the Hostel Crowd Anjuna",
+          "cost": 950,
+          "rating": 4.3
+        },
+        {
+          "tier": "standard",
+          "name": "Santana Beach Resort Candolim",
+          "cost": 4500,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "Taj Exotica Resort & Spa Benaulim",
+          "cost": 26000,
+          "rating": 4.9
+        }
+      ],
+      "activities": [
+        {
+          "tier": "budget",
+          "name": "Old Goa Portuguese Churches & Fontainhas Walk",
+          "cost": 500,
+          "rating": 4.4
+        },
+        {
+          "tier": "standard",
+          "name": "Grand Island Scuba Diving & Dolphin Trip",
+          "cost": 2800,
+          "rating": 4.6
+        },
+        {
+          "tier": "premium",
+          "name": "Private Luxury Catamaran Charter with Dinner",
+          "cost": 15000,
+          "rating": 4.9
+        }
+      ]
+    },
+    "Kochi": {
+      "coordinates": {
+        "lat": 9.9312,
+        "lng": 76.2673
+      },
+      "transport": [
+        {
+          "tier": "budget",
+          "name": "Kochi Water Metro & KSRTC Bus Pass",
+          "cost": 120,
+          "rating": 4.4
+        },
+        {
+          "tier": "standard",
+          "name": "AC Tourist Taxi & Ferry Day Pass",
+          "cost": 1200,
+          "rating": 4.5
+        },
+        {
+          "tier": "premium",
+          "name": "Private AC Innova Crysta for All-Day Sightseeing",
+          "cost": 4000,
+          "rating": 4.8
+        }
+      ],
+      "accommodation": [
+        {
+          "tier": "budget",
+          "name": "Santa Maria Hostel Fort Kochi",
+          "cost": 650,
+          "rating": 4.1
+        },
+        {
+          "tier": "standard",
+          "name": "Forte Kochi Heritage Boutique Hotel",
+          "cost": 5200,
+          "rating": 4.6
+        },
+        {
+          "tier": "premium",
+          "name": "Brunton Boatyard - CGH Earth",
+          "cost": 21000,
+          "rating": 4.9
+        }
+      ],
+      "activities": [
+        {
+          "tier": "budget",
+          "name": "Fort Kochi Chinese Fishing Nets & Art Walk",
+          "cost": 300,
+          "rating": 4.3
+        },
+        {
+          "tier": "standard",
+          "name": "Alappuzha Backwaters Day Shikara Cruise",
+          "cost": 2200,
+          "rating": 4.7
+        },
+        {
+          "tier": "premium",
+          "name": "Overnight Private Luxury Houseboat with Chef",
+          "cost": 14000,
+          "rating": 4.9
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "origin": "Hyderabad",
+      "destination": "Bengaluru",
+      "distance_km": 570.0,
+      "duration_hrs": 9.0,
+      "base_cost": 1100
+    },
+    {
+      "origin": "Bengaluru",
+      "destination": "Chennai",
+      "distance_km": 350.0,
+      "duration_hrs": 5.5,
+      "base_cost": 650
+    },
+    {
+      "origin": "Bengaluru",
+      "destination": "Kochi",
+      "distance_km": 540.0,
+      "duration_hrs": 9.5,
+      "base_cost": 1050
+    },
+    {
+      "origin": "Bengaluru",
+      "destination": "Goa",
+      "distance_km": 560.0,
+      "duration_hrs": 10.5,
+      "base_cost": 1200
+    },
+    {
+      "origin": "Mumbai",
+      "destination": "Goa",
+      "distance_km": 590.0,
+      "duration_hrs": 10.0,
+      "base_cost": 1150
+    },
+    {
+      "origin": "Mumbai",
+      "destination": "Hyderabad",
+      "distance_km": 710.0,
+      "duration_hrs": 12.0,
+      "base_cost": 1350
+    },
+    {
+      "origin": "Chennai",
+      "destination": "Kochi",
+      "distance_km": 690.0,
+      "duration_hrs": 11.5,
+      "base_cost": 1300
+    },
+    {
+      "origin": "Hyderabad",
+      "destination": "Chennai",
+      "distance_km": 630.0,
+      "duration_hrs": 10.5,
+      "base_cost": 1250
+    },
+    {
+      "origin": "Mumbai",
+      "destination": "Bengaluru",
+      "distance_km": 980.0,
+      "duration_hrs": 16.0,
+      "base_cost": 1800
+    },
+    {
+      "origin": "Goa",
+      "destination": "Kochi",
+      "distance_km": 750.0,
+      "duration_hrs": 13.0,
+      "base_cost": 1400
+    }
+  ]
+}
